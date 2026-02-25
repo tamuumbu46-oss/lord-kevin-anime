@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lord Kevinn Anime · Nonton Anime Sub Indo</title>
+  <!-- Font Awesome 6 (ikon) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+
+    body {
+      background-color: #0b0b0f;
+      color: #f0f0f0;
+      line-height: 1.5;
+    }
+
+    /* container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* header */
+    header {
+      background: linear-gradient(180deg, #121218 0%, #0a0a0e 100%);
+      border-bottom: 1px solid #2a2a35;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(4px);
+    }
+
+    .header-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      color: #ff5e7c;
+      font-size: 2rem;
+      filter: drop-shadow(0 0 8px #ff3b5c);
+    }
+
+    .logo-text {
+      background: linear-gradient(130deg, #ffffff, #ffb3c6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo-text span {
+      color: #ff7b9c;
+      font-weight: 300;
+    }
+
+    /* navigasi */
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ff7b9c;
+    }
+
+    /* search box */
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #20202a;
+      border-radius: 3rem;
+      padding: 0.3rem 0.3rem 0.3rem 1.2rem;
+      border: 1px solid #333342;
+      min-width: 240px;
+    }
+
+    .search-box i {
+      color: #a0a0b0;
+      font-size: 1rem;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      padding: 0.5rem 0.8rem;
+      width: 100%;
+      font-size: 0.95rem;
+    }
+
+    .search-box input::placeholder {
+      color: #6a6a7c;
+      font-style: italic;
+    }
+
+    .search-box button {
+      background: #ff5e7c;
+      border: none;
+      color: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 0 10px #ff3b5c80;
+    }
+
+    .search-box button:hover {
+      background: #ff3b5c;
+      box-shadow: 0 0 15px #ff3b5c;
+    }
+
+    /* hero section */
+    .hero {
+      margin: 2.5rem 0 2rem;
+      background: linear-gradient(145deg, #1a1a26, #101016);
+      border-radius: 2rem;
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #2f2f3f;
+      box-shadow: 0 15px 30px -10px #00000080;
+    }
+
+    .hero-text h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #ffc0cb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-text p {
+      color: #b0b0c0;
+      max-width: 450px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-btn {
+      background: #ff5e7c;
+      border: none;
+      color: white;
+      padding: 0.75rem 2rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 5px 15px #ff3b5c70;
+    }
+
+    .hero-btn:hover {
+      background: #ff3b5c;
+      transform: scale(1.03);
+    }
+
+    .hero-badge {
+      background: #2a2a38;
+      padding: 0.4rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid #4b4b64;
+      color: #ffb3c6;
+    }
+
+    /* section title */
+    .section-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.5rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .section-title i {
+      color: #ff5e7c;
+      font-size: 2rem;
+    }
+
+    /* anime grid */
+    .anime-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    /* kartu anime */
+    .anime-card {
+      background: #181822;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      transition: all 0.25s ease;
+      border: 1px solid #2a2a36;
+      box-shadow: 0 10px 15px -8px #000000;
+      cursor: pointer;
+    }
+
+    .anime-card:hover {
+      transform: translateY(-8px);
+      border-color: #ff5e7c80;
+      box-shadow: 0 18px 25px -8px #ff3b5c40;
+    }
+
+    .anime-poster {
+      height: 200px;
+      background: linear-gradient(145deg, #2b2b42, #191926);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.2);
+      text-shadow: 0 0 15px #ff5e7c;
+      position: relative;
+      transition: 0.2s;
+    }
+
+    .anime-poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 30%, #ff5e7c20, transparent 70%);
+    }
+
+    .anime-poster span {
+      position: relative;
+      z-index: 2;
+      font-size: 3.5rem;
+      background: linear-gradient(135deg, #ffb6c1, #ff9eb5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 8px #ff3b5c);
+    }
+
+    .anime-info {
+      padding: 1rem 0.9rem 1.1rem;
+    }
+
+    .anime-info h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .anime-info .episode {
+      color: #b0b0c0;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .btn-nonton {
+      background: #2a2a3a;
+      border: 1px solid #4b4b64;
+      color: #f0f0f0;
+      padding: 0.5rem 1rem;
+      border-radius: 2.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: 0.2s;
+      width: fit-content;
+      cursor: pointer;
+    }
+
+    .btn-nonton i {
+      color: #ff7b9c;
+      font-size: 0.85rem;
+    }
+
+    .anime-card:hover .btn-nonton {
+      background: #ff5e7c;
+      border-color: #ff5e7c;
+      color: white;
+    }
+
+    .anime-card:hover .btn-nonton i {
+      color: white;
+    }
+
+    /* empty state */
+    .empty-search {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      background: #1c1c28;
+      border-radius: 2rem;
+      color: #a0a0b5;
+      font-size: 1.2rem;
+      border: 1px dashed #4a4a60;
+    }
+
+    /* footer */
+    footer {
+      background: #0c0c12;
+      border-top: 1px solid #24242e;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      text-align: center;
+      color: #6f6f8a;
+    }
+
+    footer .logo-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .header-wrapper {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .search-box {
+        width: 100%;
+      }
+      .hero {
+        padding: 1.8rem;
+      }
+      .hero-text h2 {
+        font-size: 1.6rem;
+      }
+      .section-title {
+        font-size: 1.5rem;
+      }
+      .anime-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1rem;
+      }
+      .anime-poster {
+        height: 160px;
+        font-size: 3rem;
+      }
+      /* ==== PLAYER MODAL ==== */
+.player-modal{
+  position:fixed;
+  inset:0;
+  background:#000000dd;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.player-box{
+  width:95%;
+  max-width:1100px;
+  background:#111;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid #2a2a35;
+}
+
+.player-top{
+  display:flex;
+  justify-content:space-between;
+  padding:12px 16px;
+  background:#16161f;
+  font-weight:600;
+}
+
+.player-close{
+  cursor:pointer;
+  color:#ff7b9c;
+}
+
+.player-box iframe{
+  width:100%;
+  height:70vh;
+  border:none;
+}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-wrapper">
+      <div class="logo-area">
+        <i class="fas fa-tv logo-icon"></i>
+        <span class="logo-text">lord<span> kevinn</span> anime</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="active">Beranda</a>
+        <a href="#">Anime</a>
+        <a href="#">Film</a>
+        <a href="#">Daftar Saya</a>
+      </nav>
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Cari anime favorit..." autocomplete="off">
+        <button id="searchButton"><i class="fas fa-filter"></i> Cari</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / unggulan -->
+    <section class="hero">
+      <div class="hero-text">
+        <h2>🔥 Attack on Titan Final</h2>
+        <p><i class="fas fa-play-circle" style="color: #ff7b9c;"></i> Lanjutkan nonton Eps 87 · Sub Indo</p>
+        <button class="hero-btn"><i class="fas fa-play"></i> Nonton Sekarang</button>
+      </div>
+      <div class="hero-badge">
+        <i class="fas fa-star" style="color: gold;"></i> #1 trending hari ini
+      </div>
+    </section>
+
+    <!-- judul section + icon -->
+    <div class="section-title">
+      <i class="fas fa-fire-flame-curved"></i>
+      <h2>Sedang Populer</h2>
+    </div>
+
+    <!-- container grid anime akan diisi oleh javascript -->
+    <div id="animeGridContainer" class="anime-grid">
+      <!-- card akan di-render lewat js -->
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo-text" style="font-size: 1.6rem;">lord<span> kevinn</span> anime</div>
+      <p style="margin-top: 0.5rem;">nonton anime sub indo gratis • koleksi lengkap • update tiap minggu</p>
+      <p style="margin-top: 1rem; font-size: 0.9rem;">&copy; 2025 Lord Kevinn Anime. All rights reserved.</p>
+    </div>
+  </footer>
+<!-- PLAYER -->
+<div class="player-modal" id="playerModal">
+  <div class="player-box">
+<div class="player-top">
+  <span id="playerTitle">Memutar...</span>
+  <div>
+    <span class="player-close" onclick="nextServer()">Server ▶</span>
+    &nbsp;&nbsp;
+    <span class="player-close" onclick="closePlayer()">Tutup ✖</span>
+  </div>
+</div>
+    <iframe id="playerFrame" allowfullscreen></iframe>
+  </div>
+</div>
+  <script>
+    function loadServer(){
+  const frame = document.getElementById("playerFrame");
+  frame.src = currentServers[currentIndex];
+
+  // kalau gagal load 5 detik ➜ pindah server
+  clearTimeout(window.serverTimeout);
+  window.serverTimeout = setTimeout(()=>{
+    nextServer();
+  },5000);
+}
+
+// tombol manual
+function nextServer(){
+  currentIndex++;
+
+  if(currentIndex >= currentServers.length){
+    document.getElementById("playerTitle").innerText="❌ Semua server gagal";
+    return;
+  }
+
+  document.getElementById("playerTitle").innerText="🔄 Mengganti Server "+(currentIndex+1);
+  loadServer();
+}
+
+// jika iframe berhasil load → stop timer
+document.getElementById("playerFrame").addEventListener("load",()=>{
+  clearTimeout(window.serverTimeout);
+});
+    let currentServers = [];
+let currentIndex = 0;
+
+function playAnime(title, imdb){
+  document.getElementById("playerModal").style.display="flex";
+  document.getElementById("playerTitle").innerText="▶ "+title;
+
+  // 3 SERVER BACKUP
+  currentServers = [
+    `https://vidsrc.me/embed/tv?imdb=${imdb}&season=1&episode=1`,
+    `https://vidsrc.to/embed/tv/${imdb}/1/1`,
+    `https://2embed.cc/embedtv/${imdb}&s=1&e=1`
+  ];
+
+  currentIndex = 0;
+  loadServer();
+}
+
+function closePlayer(){
+  document.getElementById("playerModal").style.display="none";
+  document.getElementById("playerFrame").src="";
+}
+    (function() {
+const animeList = [
+  { title:"Attack on Titan", episodes:"89 eps", posterText:"AoT", imdb:"tt2560140"},
+  { title:"One Piece", episodes:"1000+ eps", posterText:"OP", imdb:"tt0388629"},
+  { title:"Jujutsu Kaisen", episodes:"24 eps", posterText:"JJK", imdb:"tt12343534"},
+  { title:"Demon Slayer", episodes:"55 eps", posterText:"DS", imdb:"tt9335498"},
+  { title:"Chainsaw Man", episodes:"12 eps", posterText:"CSM", imdb:"tt13616990"},
+  { title:"Spy x Family", episodes:"25 eps", posterText:"SPY", imdb:"tt13706018"}
+];
+
+
+      const gridContainer = document.getElementById('animeGridContainer');
+      const searchInput = document.getElementById('searchInput');
+      const searchButton = document.getElementById('searchButton');
+
+      // Fungsi render berdasarkan filter
+      function renderAnime(filterText = '') {
+        const filterLower = filterText.toLowerCase().trim();
+        const filtered = animeList.filter(anime => 
+          anime.title.toLowerCase().includes(filterLower)
+        );
+
+        // Jika hasil kosong
+        if (filtered.length === 0) {
+          gridContainer.innerHTML = `<div class="empty-search"><i class="fas fa-sad-tear" style="font-size: 3rem; opacity: 0.5; margin-bottom: 1rem;"></i><br />Anime "${filterText}" tidak ditemukan... coba judul lain</div>`;
+          return;
+        }
+
+        // Bangun kartu HTML
+        let htmlCards = '';
+        filtered.forEach(anime => {
+          htmlCards += `
+            <div class="anime-card">
+              <div class="anime-poster">
+                <span>${anime.posterText}</span>
+              </div>
+              <div class="anime-info">
+                <h3>${anime.title}</h3>
+                <div class="episode"><i class="fas fa-ticket-alt"></i> ${anime.episodes}</div>
+                <div class="btn-nonton"><i class="fas fa-play"></i> Nonton</div>
+              </div>
+            </div>
+          `;
+        });
+
+        gridContainer.innerHTML = htmlCards;
+      }
+
+      // Render awal (semua anime)
+      renderAnime();
+
+      // Event listener untuk pencarian (ketik di input)
+      searchInput.addEventListener('input', function(e) {
+        renderAnime(e.target.value);
+      });
+
+      // Klik tombol cari juga memicu filter (sama saja, untuk UX)
+      searchButton.addEventListener('click', function() {
+        renderAnime(searchInput.value);
+      });
+
+      // Optional: tekan enter di input langsung cari
+      searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          renderAnime(searchInput.value);
+        }
+      });
+
+      // Biar ada efek klik di kartu (meskipun hanya simulasi)
+      gridContainer.addEventListener('click', (e) => {
+        const card = e.target.closest('.anime-card');
+        if (card) {
+          // bisa diarahkan ke halaman detail, untuk demo kita kasih alert ringan
+          const title = card.querySelector('h3')?.innerText || 'anime';
+          const anime = animeList.find(a => a.title === title);
+if(anime) playAnime(anime.title, anime.imdb);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
