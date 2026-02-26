@@ -497,43 +497,38 @@
     <iframe id="playerFrame" allowfullscreen></iframe>
   </div>
 </div>
-  <script>
-    function loadServer(){
+<script>
+let currentServers = [];
+let currentIndex = 0;
+
+function loadServer(){
   const frame = document.getElementById("playerFrame");
   frame.src = currentServers[currentIndex];
 
-  // kalau gagal load 5 detik ➜ pindah server
   clearTimeout(window.serverTimeout);
   window.serverTimeout = setTimeout(()=>{
     nextServer();
   },5000);
 }
 
-// tombol manual
 function nextServer(){
   currentIndex++;
-
   if(currentIndex >= currentServers.length){
     document.getElementById("playerTitle").innerText="❌ Semua server gagal";
     return;
   }
-
   document.getElementById("playerTitle").innerText="🔄 Mengganti Server "+(currentIndex+1);
   loadServer();
 }
 
-// jika iframe berhasil load → stop timer
 document.getElementById("playerFrame").addEventListener("load",()=>{
   clearTimeout(window.serverTimeout);
 });
-    let currentServers = [];
-let currentIndex = 0;
 
 function playAnime(title, imdb){
   document.getElementById("playerModal").style.display="flex";
   document.getElementById("playerTitle").innerText="▶ "+title;
 
-  // 3 SERVER BACKUP
   currentServers = [
     `https://vidsrc.me/embed/tv?imdb=${imdb}&season=1&episode=1`,
     `https://vidsrc.to/embed/tv/${imdb}/1/1`,
@@ -548,85 +543,91 @@ function closePlayer(){
   document.getElementById("playerModal").style.display="none";
   document.getElementById("playerFrame").src="";
 }
-    (function() {
+
+/* ================= ANIME SYSTEM ================= */
+
 const animeList = [
-  { title:"Attack on Titan", episodes:"89 eps", posterText:"AoT", imdb:"tt2560140"},
-  { title:"One Piece", episodes:"1000+ eps", posterText:"OP", imdb:"tt0388629"},
-  { title:"Jujutsu Kaisen", episodes:"24 eps", posterText:"JJK", imdb:"tt12343534"},
-  { title:"Demon Slayer", episodes:"55 eps", posterText:"DS", imdb:"tt9335498"},
-  { title:"Chainsaw Man", episodes:"12 eps", posterText:"CSM", imdb:"tt13616990"},
-  { title:"Spy x Family", episodes:"25 eps", posterText:"SPY", imdb:"tt13706018"}
+  { title:"Naruto", posterText:"NAR", imdb:"tt0409591", total:220 },
+  { title:"Naruto Shippuden", posterText:"NS", imdb:"tt0988824", total:500 },
+  { title:"Boruto", posterText:"BOR", imdb:"tt6342474", total:293 },
+  { title:"Attack on Titan", posterText:"AoT", imdb:"tt2560140", total:25 },
+  { title:"One Piece", posterText:"OP", imdb:"tt0388629", total:1000 },
+  { title:"Jujutsu Kaisen", posterText:"JJK", imdb:"tt12343534", total:24 },
+  { title:"Demon Slayer", posterText:"DS", imdb:"tt9335498", total:26 },
+  { title:"Chainsaw Man", posterText:"CSM", imdb:"tt13616990", total:12 },
+  { title:"Spy x Family", posterText:"SPY", imdb:"tt13706018", total:25 },
+  { title:"Tokyo Revengers", posterText:"TR", imdb:"tt13196080", total:24 },
+  { title:"Bleach", posterText:"BLE", imdb:"tt0434665", total:366 },
+  { title:"Captain Tsubasa", posterText:"TSU", imdb:"tt0280758", total:128 },
+  { title:"Tokyo Ghoul", posterText:"TG", imdb:"tt3741632", total:12 },
+  { title:"Death Note", posterText:"DN", imdb:"tt0877057", total:37 },
+  { title:"Oshi no Ko", posterText:"ONK", imdb:"tt19351590", total:11 },
+  { title:"Sakamoto Days", posterText:"SD", imdb:"tt31181731", total:12 },
+  { title:"Hell's Paradise", posterText:"HP", imdb:"tt21209876", total:13 },
+  { title:"Vinland Saga", posterText:"VS", imdb:"tt10233448", total:24 },
+  { title:"Tougen Anki", posterText:"TA", imdb:"tt32760507", total:12 },
+  { title:"Sword of the Demon Hunter", posterText:"SDH", imdb:"tt33052424", total:12 },
+  { title:"Unlimited Gacha", posterText:"UG", imdb:"tt32354547", total:12 },
+  { title:"The Beginning After The End", posterText:"TBATE", imdb:"tt15599854", total:12 },
+  { title:"Record of Ragnarok", posterText:"ROR", imdb:"tt13623136", total:12 },
+  { title:"Haikyuu!!", posterText:"HQ", imdb:"tt3398540", total:25 },
+  { title:"Black Clover", posterText:"BC", imdb:"tt7441658", total:170 },
+  { title:"Blue Lock", posterText:"BL", imdb:"tt15222080", total:24 },
+  { title:"Kakegurui", posterText:"KG", imdb:"tt7131720", total:12 },
+  { title:"Dragon Ball", posterText:"DB", imdb:"tt0280249", total:153 },
+  { title:"Re:Zero", posterText:"RZ", imdb:"tt5607616", total:25 },
+  { title:"Hunter x Hunter", posterText:"HXH", imdb:"tt2098220", total:148 },
+  { title:"Hyouka", posterText:"HY", imdb:"tt2340841", total:22 },
+  { title:"Ajin", posterText:"AJ", imdb:"tt5537534", total:13 },
+  { title:"Violet Evergarden", posterText:"VE", imdb:"tt7078180", total:13 },
+  { title:"Assassination Classroom", posterText:"AC", imdb:"tt3837246", total:22 },
+  { title:"Parasyte", posterText:"PS", imdb:"tt3358020", total:24 },
+  { title:"7th Prince", posterText:"7P", imdb:"tt30879421", total:12 },
+  { title:"Tensura", posterText:"SLIME", imdb:"tt9054364", total:24 },
+  { title:"Eminence in Shadow", posterText:"EIS", imdb:"tt15207314", total:20 }
 ];
 
+const gridContainer = document.getElementById('animeGridContainer');
+const searchInput = document.getElementById('searchInput');
+const searchButton = document.getElementById('searchButton');
 
-      const gridContainer = document.getElementById('animeGridContainer');
-      const searchInput = document.getElementById('searchInput');
-      const searchButton = document.getElementById('searchButton');
+function renderAnime(filterText = '') {
+  const filterLower = filterText.toLowerCase().trim();
+  const filtered = animeList.filter(a =>
+    a.title.toLowerCase().includes(filterLower)
+  );
 
-      // Fungsi render berdasarkan filter
-      function renderAnime(filterText = '') {
-        const filterLower = filterText.toLowerCase().trim();
-        const filtered = animeList.filter(anime => 
-          anime.title.toLowerCase().includes(filterLower)
-        );
+  if(filtered.length === 0){
+    gridContainer.innerHTML = `<div class="empty-search">Anime tidak ditemukan</div>`;
+    return;
+  }
 
-        // Jika hasil kosong
-        if (filtered.length === 0) {
-          gridContainer.innerHTML = `<div class="empty-search"><i class="fas fa-sad-tear" style="font-size: 3rem; opacity: 0.5; margin-bottom: 1rem;"></i><br />Anime "${filterText}" tidak ditemukan... coba judul lain</div>`;
-          return;
-        }
+  let html='';
+  filtered.forEach(anime=>{
+    html+=`
+    <div class="anime-card" data-title="${anime.title}" data-imdb="${anime.imdb}">
+      <div class="anime-poster"><span>${anime.posterText}</span></div>
+      <div class="anime-info">
+        <h3>${anime.title}</h3>
+        <div class="episode">${anime.total} Episode</div>
+        <div class="btn-nonton">Nonton</div>
+      </div>
+    </div>`;
+  });
 
-        // Bangun kartu HTML
-        let htmlCards = '';
-        filtered.forEach(anime => {
-          htmlCards += `
-            <div class="anime-card">
-              <div class="anime-poster">
-                <span>${anime.posterText}</span>
-              </div>
-              <div class="anime-info">
-                <h3>${anime.title}</h3>
-                <div class="episode"><i class="fas fa-ticket-alt"></i> ${anime.episodes}</div>
-                <div class="btn-nonton"><i class="fas fa-play"></i> Nonton</div>
-              </div>
-            </div>
-          `;
-        });
+  gridContainer.innerHTML=html;
+}
 
-        gridContainer.innerHTML = htmlCards;
-      }
+renderAnime();
 
-      // Render awal (semua anime)
-      renderAnime();
+searchInput.addEventListener('input',e=>renderAnime(e.target.value));
+searchButton.addEventListener('click',()=>renderAnime(searchInput.value));
 
-      // Event listener untuk pencarian (ketik di input)
-      searchInput.addEventListener('input', function(e) {
-        renderAnime(e.target.value);
-      });
-
-      // Klik tombol cari juga memicu filter (sama saja, untuk UX)
-      searchButton.addEventListener('click', function() {
-        renderAnime(searchInput.value);
-      });
-
-      // Optional: tekan enter di input langsung cari
-      searchInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-          renderAnime(searchInput.value);
-        }
-      });
-
-      // Biar ada efek klik di kartu (meskipun hanya simulasi)
-      gridContainer.addEventListener('click', (e) => {
-        const card = e.target.closest('.anime-card');
-        if (card) {
-          // bisa diarahkan ke halaman detail, untuk demo kita kasih alert ringan
-          const title = card.querySelector('h3')?.innerText || 'anime';
-          const anime = animeList.find(a => a.title === title);
-if(anime) playAnime(anime.title, anime.imdb);
-        }
-      });
-    })();
-  </script>
+gridContainer.addEventListener('click',e=>{
+  const card=e.target.closest('.anime-card');
+  if(!card) return;
+  playAnime(card.dataset.title,card.dataset.imdb);
+});
+</script>
 </body>
 </html>
